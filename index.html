@@ -1,0 +1,429 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pegway $PGWY</title>
+    <meta name="description" content="Pegway $PGWY parody site" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      html { image-rendering: pixelated; }
+      img { image-rendering: pixelated; }
+    </style>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo, useRef } = React;
+
+      function Pegway() {
+        return (
+          <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-lime-400 via-pink-500 to-cyan-400 [filter:contrast(140%)_saturate(180%)]">
+            <ClipartSoup />
+            <main className="relative mx-auto w-full max-w-5xl px-4 py-10">
+              <section className="relative rounded-3xl border-8 border-pink-600 bg-[rgba(255,255,255,0.65)] p-6 shadow-[0_0_50px_15px_rgba(255,0,150,0.8)] [image-rendering:pixelated]">
+                <div className="flex flex-col items-center gap-4 text-center" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                  <div className="relative">
+                    <div className="mx-auto h-48 w-48 select-none rounded-full border-8 border-lime-500 bg-gradient-to-tr from-lime-300 via-cyan-200 to-pink-200 text-5xl font-black text-lime-700 shadow-[inset_0_0_20px_10px_rgba(0,0,0,0.3)] flex items-center justify-center [filter:blur(0.3px)]">
+                      $PGWY
+                    </div>
+                    <img
+                      src="assets/pegway_pfp.png"
+                      alt="Pegway PFP"
+                      className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border-8 border-lime-500 object-cover"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                    <Sparkles />
+                  </div>
+                  <h1 className="text-5xl font-black tracking-tight text-pink-700 drop-shadow-[3px_3px_0_lime]">PEGWAY</h1>
+                  <p className="mx-auto max-w-2xl text-xl font-bold text-cyan-800 drop-shadow-[2px_2px_0_white]">
+                    “When you have nothing left to lose… you will finally be rich… in peace.”
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://app.uniswap.org/#/swap?outputCurrency=PGWY" target="_blank" rel="noreferrer"
+                      className="rounded-2xl border-4 border-black bg-yellow-300 px-8 py-4 text-2xl font-black shadow-[6px_6px_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-[3px_3px_0_#000] active:translate-x-2 active:translate-y-2 active:shadow-[0_0_0_#000] [image-rendering:pixelated]">
+                      BUY $PGWY
+                    </a>
+                    <div className="flex flex-wrap items-center justify-center gap-3 text-3xl">
+                      <IconLink href="https://x.com/pegwaycoin?t=DuifWPJiOwVt6IKNnLikRg&s=09" label="Twitter" icon="🐦" />
+                      <IconLink href="https://t.me/+tfFPjkuWxcdiZTFl" label="Telegram" icon="✈️" />
+                      <IconLink href="https://www.instagram.com/pegwaycoin?igsh=aW1ibTd1YTFrNmtq" label="Instagram" icon="📸" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-cyan-500 bg-white/80 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-2 text-4xl font-black text-cyan-700 drop-shadow-[2px_2px_0_lime]">About Pegway</h2>
+                <p className="text-lg text-pink-900">
+                  Ah… young one. You chase the moon, it drifts away. In the Way of Peg, there is no chase… only stillness… and red charts. Hold your bags, watch them wither, and smile, for they are teaching you the final lesson: the market always wins, and you do not have to try.
+                </p>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-yellow-400 bg-white/80 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-4 text-4xl font-black text-yellow-700 drop-shadow-[2px_2px_0_pink]">The Way of Peg</h2>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {["Stop chasing","Let the bags rot","Find peace in red","Care less","Sleep more"].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 rounded-xl border-4 border-black bg-gradient-to-br from-pink-200 via-lime-200 to-cyan-200 p-3 text-lg font-bold shadow-[4px_4px_0_#000]">
+                      <Doodle /><span className="text-black">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-pink-400 bg-white/90 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-4 text-4xl font-black text-pink-700 drop-shadow-[2px_2px_0_cyan]">Tokenomics</h2>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="space-y-2 text-lg">
+                    <p><span className="font-black">Total supply:</span> 1,000,000,000</p>
+                    <p><span className="font-black">Tax:</span> 0%</p>
+                    <p className="text-sm text-gray-700">Numbers are sacred and only kind of made up.</p>
+                  </div>
+                  <UglyPie />
+                </div>
+              </section>
+
+              <section className="mt-8 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <div className="rounded-3xl border-8 border-black bg-[repeating-linear-gradient(0deg,#fff_0_24px,#eef_24px_48px)] p-0 shadow-[8px_8px_0_#000]">
+                  <div className="flex items-center gap-2 border-b-4 border-black bg-gradient-to-r from-gray-200 to-gray-100 px-3 py-2">
+                    <div className="h-3 w-3 rounded-full bg-red-500"></div>
+                    <div className="h-3 w-3 rounded-full bg-yellow-400"></div>
+                    <div className="h-3 w-3 rounded-full bg-green-500"></div>
+                    <span className="ml-2 text-sm font-bold">notepad_screenshot.png</span>
+                  </div>
+                  <div className="whitespace-pre-wrap px-4 py-4 text-xl">{"ROADMAP\n\nQ1: Launch coin\nQ2: Nothing happens\nQ3: Enlightenment phase\nQ4: Universal apathy achieved"}</div>
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-black bg-white/80 p-6 text-center [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-2 text-4xl font-black text-lime-700 drop-shadow-[2px_2px_0_pink]">Join the Chat</h2>
+                <p className="text-lg text-gray-900">Come sit with us. We watch charts die together.</p>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-2xl">
+                  <IconLink href="https://t.me/+tfFPjkuWxcdiZTFl" label="Telegram" icon="✈️" />
+                  <IconLink href="https://x.com/pegwaycoin?t=DuifWPJiOwVt6IKNnLikRg&s=09" label="Twitter" icon="🐦" />
+                  <IconLink href="https://www.instagram.com/pegwaycoin?igsh=aW1ibTd1YTFrNmtq" label="Instagram" icon="📸" />
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-green-500 bg-white/95 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-3 text-center text-4xl font-black text-green-700 drop-shadow-[2px_2px_0_pink]">Pegway Runner</h2>
+                <p className="mx-auto mb-4 max-w-2xl text-center text-lg text-gray-900">Jump over rugs and red candles. Find peace in chaos.</p>
+                <PegwayRunner />
+              </section>
+
+              <footer className="mt-10 pb-10 text-center" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <p className="text-sm text-black/80">This site is a joke. Nothing here is financial advice. Only spiritual damage.</p>
+              </footer>
+            </main>
+          </div>
+        );
+      }
+
+      function IconLink({ href, label, icon }) {
+        return (
+          <a href={href} target="_blank" rel="noreferrer"
+             className="flex items-center gap-1 rounded-xl border-4 border-black bg-white/80 px-3 py-1 font-black text-black shadow-[4px_4px_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000]">
+            <span aria-hidden>{icon}</span><span>{label}</span>
+          </a>
+        );
+      }
+
+      function UglyPie() {
+        const size = 230; const r = size / 2; const cx = r; const cy = r;
+        const slices = [{ pct: 40, color: "#ff00aa" },{ pct: 30, color: "#00ffee" },{ pct: 20, color: "#ccff00" },{ pct: 10, color: "#ff8800" },];
+        let startAngle = 0;
+        const paths = slices.map((s, i) => {
+          const angle = (s.pct / 100) * Math.PI * 2;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const end = startAngle + angle;
+          const x2 = cx + r * Math.cos(end);
+          const y2 = cy + r * Math.sin(end);
+          const largeArc = angle > Math.PI ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+          const labelAngle = startAngle + angle / 2;
+          const lx = cx + (r * 0.6) * Math.cos(labelAngle);
+          const ly = cy + (r * 0.6) * Math.sin(labelAngle);
+          startAngle += angle;
+          return (
+            <g key={i}>
+              <path d={d} fill={s.color} stroke="#000" strokeWidth={4} />
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontFamily="Comic Sans MS, Impact, cursive" fontSize={18} fill="#000" stroke="#fff" strokeWidth={2}>{s.pct}%</text>
+            </g>
+          );
+        });
+        return (
+          <div className="flex items-center justify-center">
+            <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}
+                 className="rounded-2xl border-4 border-black bg-white shadow-[6px_6px_0_#000] [filter:contrast(180%)_saturate(250%)]">
+              {paths}
+              <circle cx={cx} cy={cy} r={r} fill="transparent" />
+            </svg>
+          </div>
+        );
+      }
+
+      function Sparkles() {
+        const items = Array.from({ length: 18 }).map((_, i) => ({
+          id: i,
+          top: Math.random() * 140 - 20,
+          left: Math.random() * 260 - 40,
+          speed: 4 + Math.random() * 6,
+          emoji: Math.random() > 0.5 ? "✨" : "🔥",
+        }));
+        return (
+          <div className="pointer-events-none absolute inset-0">
+            {items.map((s) => (
+              <span key={s.id} className="absolute animate-[floaty_var(--t)_infinite_ease-in-out] text-2xl [text-shadow:2px_2px_0_#fff]"
+                style={{ top: s.top, left: s.left, "--t": `${s.speed}s` }}>
+                {s.emoji}
+              </span>
+            ))}
+            <style>{`@keyframes floaty { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8 } 50% { transform: translateY(-10px) rotate(10deg); opacity: 1 } 100% { transform: translateY(0) rotate(0deg); opacity: 0.8 } }`}</style>
+          </div>
+        );
+      }
+
+      function Doodle() {
+        const squiggles = ["M10 10 Q 25 -5 40 10 T 70 10","M10 30 L 30 10 L 50 30 L 70 10","M10 20 C 20 40, 50 0, 70 20","M10 10 A 10 12 0 1 1 30 10","M10 25 Q 40 5 70 25",];
+        const d = squiggles[Math.floor(Math.random() * squiggles.length)];
+        const colors = ["#000", "#ff00aa", "#00aaff", "#77ff00", "#ff8800"];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        return (
+          <svg viewBox="0 0 80 40" width="80" height="40" className="shrink-0 [filter:blur(0.2px)]">
+            <rect x="0" y="0" width="80" height="40" fill="#fff" />
+            <path d={d} stroke={color} strokeWidth={4} fill="none" />
+            <circle cx="65" cy="28" r="5" fill="#888" />
+          </svg>
+        );
+      }
+
+      function ClipartSoup() {
+        const bgImgs = [
+          { src: "assets/pigeon.png", x: "5%", y: "10%", size: "84px", rot: "12deg", emojiFallback: "🕊️" },
+          { src: "assets/bitcoin.png", x: "90%", y: "20%", size: "96px", rot: "-20deg", emojiFallback: "🪙" },
+          { src: "assets/sunset.png", x: "12%", y: "88%", size: "96px", rot: "6deg", emojiFallback: "🌅" },
+          { src: "assets/galaxy.png", x: "94%", y: "90%", size: "96px", rot: "8deg", emojiFallback: "🌌" },
+        ];
+        return (
+          <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-80">
+            {bgImgs.map((b, i) => (
+              <BgMaybe key={i} {...b} />
+            ))}
+            <div className="absolute inset-0 [background-image:linear-gradient(transparent_23px,rgba(0,0,0,0.08)_24px),linear-gradient(90deg,transparent_23px,rgba(0,0,0,0.08)_24px)] [background-size:24px_24px] mix-blend-multiply"></div>
+          </div>
+        );
+      }
+
+      function BgMaybe({ src, x, y, size, rot, emojiFallback }) {
+        const [ok, setOk] = React.useState(true);
+        React.useEffect(() => {
+          const img = new Image();
+          img.onload = () => setOk(true);
+          img.onerror = () => setOk(false);
+          img.src = src;
+        }, [src]);
+        const style = { left: x, top: y, width: size, height: size, transform: `rotate(${rot})` };
+        return ok ? (
+          <img src={src} alt="" style={style} className="absolute select-none opacity-90" />
+        ) : (
+          <div style={style} className="absolute select-none text-7xl opacity-90">{emojiFallback}</div>
+        );
+      }
+
+      function PegwayRunner() {
+        const canvasRef = useRef(null);
+        const reqRef = useRef(null);
+        const runningRef = useRef(false);
+        const gameOverRef = useRef(false);
+        const scoreRef = useRef(0);
+        const bestRef = useRef(0);
+        const speedRef = useRef(5);
+        const spawnTimerRef = useRef(0);
+        const obstaclesRef = useRef([]);
+        const jumpQueuedRef = useRef(false);
+        const spriteRef = useRef({ img: null, loaded: false });
+
+        const [ui, setUi] = useState({ score: 0, best: 0, over: false });
+
+        useEffect(() => {
+          const best = parseInt(localStorage.getItem('pgwy_runner_best') || '0');
+          bestRef.current = best;
+          setUi((u) => ({ ...u, best }));
+
+          const img = new Image();
+          img.onload = () => { spriteRef.current = { img, loaded: true }; };
+          img.onerror = () => { spriteRef.current = { img: null, loaded: false }; };
+          img.src = "assets/pegway_pfp.png";
+        }, []);
+
+        useEffect(() => {
+          const canvas = canvasRef.current;
+          const ctx = canvas.getContext('2d');
+          const W = 860, H = 240;
+          canvas.width = W; canvas.height = H;
+
+          const player = { x: 90, y: H - 56, w: 36, h: 36, vy: 0, onGround: true };
+          const G = 0.7, JUMP = 12.5;
+
+          function reset() {
+            obstaclesRef.current = [];
+            scoreRef.current = 0;
+            speedRef.current = 5;
+            spawnTimerRef.current = 0;
+            player.x = 90; player.y = H - 56; player.vy = 0; player.onGround = true;
+            gameOverRef.current = false;
+            runningRef.current = true;
+            setUi((u) => ({ ...u, over: false, score: 0 }));
+          }
+
+          function jump() {
+            if (player.onGround && runningRef.current && !gameOverRef.current) {
+              player.vy = -JUMP;
+              player.onGround = false;
+            }
+          }
+
+          function spawnObstacle() {
+            const tall = Math.random() < 0.45;
+            const type = tall ? 'candle' : 'rug';
+            const h = tall ? 70 + Math.random() * 40 : 22 + Math.random() * 10;
+            const w = tall ? 22 : 50;
+            const y = H - h - 20;
+            const color = tall ? '#ff2255' : '#000000';
+            obstaclesRef.current.push({ x: W + 20, y, w, h, color, type });
+          }
+
+          function drawBg(t) {
+            const g = ctx.createLinearGradient(0, 0, W, 0);
+            g.addColorStop(0, '#a7f542'); g.addColorStop(0.5, '#ff5ec4'); g.addColorStop(1, '#49e3ff');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            ctx.globalAlpha = 0.09; ctx.fillStyle = '#000';
+            for (let x = 0; x < W; x += 24) ctx.fillRect(x, 0, 1, H);
+            for (let y = 0; y < H; y += 24) ctx.fillRect(0, y, W, 1);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = '#ffffffaa'; ctx.fillRect(0, H - 20, W, 20);
+          }
+
+          function drawPlayer() {
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            if (spriteRef.current.loaded) {
+              ctx.drawImage(spriteRef.current.img, player.x, player.y, player.w, player.h);
+            } else {
+              ctx.fillStyle = '#ffe066'; ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.roundRect(player.x, player.y, player.w, player.h, 8);
+              ctx.fill(); ctx.stroke();
+              ctx.font = 'bold 16px Comic Sans MS, Impact'; ctx.fillStyle = '#1a7f00';
+              ctx.fillText('$', player.x + 11, player.y + 23);
+            }
+            ctx.restore();
+          }
+
+          function drawObstacles() {
+            for (const o of obstaclesRef.current) {
+              ctx.save();
+              ctx.fillStyle = o.color; ctx.strokeStyle = '#000'; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 6); ctx.fill(); ctx.stroke();
+              if (o.type === 'candle') {
+                ctx.fillStyle = '#000'; ctx.fillRect(o.x + o.w / 2 - 1, o.y - 8, 2, 8);
+              } else {
+                ctx.font = 'bold 12px Comic Sans MS, Impact'; ctx.fillStyle = '#fff'; ctx.fillText('RUG', o.x + 6, o.y + o.h - 6);
+              }
+              ctx.restore();
+            }
+          }
+
+          function hit(ax, ay, aw, ah, bx, by, bw, bh) {
+            return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+          }
+
+          function loop(t) {
+            if (!runningRef.current) return;
+            player.vy += G; player.y += player.vy;
+            if (player.y + player.h >= H - 20) { player.y = H - 20 - player.h; player.vy = 0; player.onGround = true; }
+            spawnTimerRef.current -= 1;
+            if (spawnTimerRef.current <= 0) {
+              spawnObstacle();
+              const base = 60 + Math.random() * 40;
+              spawnTimerRef.current = Math.max(28, base - speedRef.current * 4);
+            }
+            const speed = speedRef.current;
+            for (const o of obstaclesRef.current) o.x -= speed;
+            obstaclesRef.current = obstaclesRef.current.filter((o) => o.x + o.w > -40);
+            for (const o of obstaclesRef.current) {
+              if (hit(player.x, player.y, player.w, player.h, o.x, o.y, o.w, o.h)) {
+                gameOverRef.current = true; runningRef.current = false;
+                try { navigator.vibrate?.(80); } catch {}
+                const prevBest = bestRef.current; const newBest = Math.max(prevBest, Math.floor(scoreRef.current));
+                bestRef.current = newBest; localStorage.setItem('pgwy_runner_best', String(newBest));
+                setUi({ score: Math.floor(scoreRef.current), best: newBest, over: true });
+              }
+            }
+            if (!gameOverRef.current) {
+              scoreRef.current += 0.25;
+              speedRef.current = Math.min(12, speedRef.current + 0.002);
+              setUi((u) => ({ ...u, score: Math.floor(scoreRef.current) }));
+            }
+            if (jumpQueuedRef.current) { jumpQueuedRef.current = false; jump(); }
+            drawBg(t); drawObstacles(); drawPlayer();
+            ctx.save(); ctx.font = 'bold 20px Comic Sans MS, Impact'; ctx.fillStyle = '#000'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+            const s = `Score ${Math.floor(scoreRef.current)}  Best ${bestRef.current}`; ctx.strokeText(s, 16, 28); ctx.fillText(s, 16, 28);
+            ctx.restore();
+            if (!gameOverRef.current) reqRef.current = requestAnimationFrame(loop);
+          }
+
+          function startGame() { reset(); reqRef.current = requestAnimationFrame(loop); }
+
+          function onKey(e) {
+            if (e.code === 'Space' || e.key === ' ') {
+              e.preventDefault();
+              if (gameOverRef.current || !runningRef.current) startGame();
+              else jumpQueuedRef.current = true;
+            }
+          }
+          function onClick() { if (gameOverRef.current || !runningRef.current) startGame(); else jumpQueuedRef.current = true; }
+
+          window.addEventListener('keydown', onKey); canvas.addEventListener('click', onClick);
+          drawBg(0); ctx.font = 'bold 22px Comic Sans MS, Impact'; ctx.fillStyle = '#000';
+          ctx.fillText('Press Space or tap to jump', 22, 70);
+          ctx.fillText('Avoid rugs and red candles', 22, 100);
+          ctx.fillText('Press to start', 22, 150);
+          return () => { window.removeEventListener('keydown', onKey); canvas.removeEventListener('click', onClick); if (reqRef.current) cancelAnimationFrame(reqRef.current); };
+        }, []);
+
+        return (
+          <div className="mx-auto flex max-w-4xl flex-col items-center">
+            <div className="w-full overflow-hidden rounded-2xl border-8 border-black shadow-[8px_8px_0_#000]">
+              <canvas ref={canvasRef} className="block w-full" style={{ imageRendering: 'pixelated' }} />
+            </div>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="rounded-xl border-4 border-black bg-white/80 px-3 py-1 font-black">Score: {ui.score}</span>
+              <span className="rounded-xl border-4 border-black bg-white/80 px-3 py-1 font-black">Best: {ui.best}</span>
+              {ui.over && (
+                <button onClick={() => { const c = document.querySelector('canvas'); c && c.click(); }} className="rounded-2xl border-4 border-black bg-yellow-300 px-4 py-2 font-black shadow-[4px_4px_0_#000]">
+                  Restart
+                </button>
+              )}
+              <button onClick={() => {
+                const text = `I scored ${ui.score} in Pegway Runner. I accept universal apathy.`;
+                const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+                window.open(url, '_blank');
+              }} className="rounded-2xl border-4 border-black bg-cyan-300 px-4 py-2 font-black shadow-[4px_4px_0_#000]">
+                Share
+              </button>
+            </div>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<Pegway />);
+    </script>
+  </body>
+</html>
